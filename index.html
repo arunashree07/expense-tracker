@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple personal income and expense tracker.">
+  <title>MoneyMate | Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MoneyMate home">
+        <span class="brand-mark">M</span>
+        <span>MoneyMate</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="today-label" id="todayLabel"></span>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE</p>
+          <h1>Good money habits<br><span>start here.</span></h1>
+          <p class="welcome-copy">Keep track of what comes in and what goes out.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle circle-one"></div>
+          <div class="art-circle circle-two"></div>
+          <div class="art-card"><span>↗</span><strong>Stay on track</strong><small>One step at a time</small></div>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card balance-card">
+          <div class="card-heading"><span>Current balance</span><span class="card-icon">◈</span></div>
+          <p class="summary-amount" id="balanceAmount">₹0.00</p>
+          <p class="card-note">Income minus expenses</p>
+        </article>
+        <article class="summary-card income-card">
+          <div class="card-heading"><span>Total income</span><span class="card-icon">↗</span></div>
+          <p class="summary-amount" id="incomeAmount">₹0.00</p>
+          <p class="card-note"><span class="dot green-dot"></span> Money received</p>
+        </article>
+        <article class="summary-card expense-card">
+          <div class="card-heading"><span>Total expenses</span><span class="card-icon">↘</span></div>
+          <p class="summary-amount" id="expenseAmount">₹0.00</p>
+          <p class="card-note"><span class="dot red-dot"></span> Money spent</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-title">
+            <div><p class="eyebrow">RECORD ACTIVITY</p><h2>Add transaction</h2></div>
+            <span class="title-icon">＋</span>
+          </div>
+          <form id="transactionForm" novalidate>
+            <div class="field">
+              <label for="description">Description</label>
+              <input id="description" name="description" type="text" placeholder="e.g. Monthly salary" maxlength="70" required>
+            </div>
+            <div class="field">
+              <label for="amount">Amount (₹)</label>
+              <div class="amount-input"><span>₹</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            </div>
+            <div class="field">
+              <label for="type">Transaction type</label>
+              <select id="type" name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Choose a category</option>
+                <option>Salary</option><option>Allowance</option><option>Freelance</option><option>Food</option>
+                <option>Transport</option><option>Shopping</option><option>Bills</option><option>Education</option>
+                <option>Entertainment</option><option>Health</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="primary-button" type="submit"><span>＋</span> Add transaction</button>
+          </form>
+        </section>
+
+        <section class="panel transactions-panel">
+          <div class="panel-title transaction-title">
+            <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Transactions <span class="count-pill" id="transactionCount">0</span></h2></div>
+          </div>
+          <div class="toolbar">
+            <label class="search-box" for="searchInput"><span>⌕</span><input id="searchInput" type="search" placeholder="Search transactions..." aria-label="Search transactions"></label>
+            <select id="filterType" aria-label="Filter transactions by type">
+              <option value="all">All activity</option><option value="income">Income</option><option value="expense">Expenses</option>
+            </select>
+          </div>
+          <div class="transaction-list" id="transactionList" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">◎</div>
+            <h3>No transactions yet</h3>
+            <p>Add your first transaction to start tracking your money.</p>
+          </div>
+        </section>
+      </section>
+      <p class="footer-note">A little clarity today makes a better tomorrow. <span>Made with care ✦</span></p>
+    </main>
+  </div>
+</body>
+</html>
